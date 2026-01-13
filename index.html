@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habiter | Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Outfit for modern, clean aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <i class="fa-solid fa-circle-notch logo-icon"></i>
+                <h1>Habiter</h1>
+            </div>
+            <p class="date-display" id="currentDate">Loading date...</p>
+        </header>
+
+        <main>
+            <!-- Dashboard / Stats Section -->
+            <section class="dashboard">
+                <div class="stat-card glass-panel">
+                    <h3>Today's Focus</h3>
+                    <div class="progress-circle-container">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                fill="transparent" r="52" cx="60" cy="60" />
+                            <circle class="progress-ring__circle" stroke="var(--accent-color)" stroke-width="8"
+                                fill="transparent" r="52" cx="60" cy="60" />
+                        </svg>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel compact-stat">
+                    <div class="icon-box"><i class="fa-solid fa-fire"></i></div>
+                    <div class="text-box">
+                        <span class="val" id="streakVal">0</span>
+                        <span class="label">Day Streak</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel compact-stat">
+                    <div class="icon-box"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="text-box">
+                        <span class="val" id="completedVal">0</span>
+                        <span class="label">Done</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habit List Section -->
+            <section class="habits-section">
+                <div class="section-header">
+                    <h2>Your Habits</h2>
+                    <button class="btn-primary" id="addHabitBtn">
+                        <i class="fa-solid fa-plus"></i> New
+                    </button>
+                </div>
+
+                <div class="habits-list" id="habitsList">
+                    <!-- Habits will be injected here via JS -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-seedling"></i>
+                        <p>Start your journey by adding a new habit.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for Adding Habit -->
+        <div class="modal-overlay" id="habitModal">
+            <div class="modal glass-panel">
+                <div class="modal-header">
+                    <h3 id="modalTitle">New Habit</h3>
+                    <button class="close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="habitForm">
+                    <input type="hidden" id="editHabitId" value="">
+                    <div class="form-group">
+                        <label for="habitName">Habit Name</label>
+                        <input type="text" id="habitName" placeholder="e.g. Read 30 mins" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <div class="category-selector">
+                            <label class="radio-card">
+                                <input type="radio" name="category" value="health" checked>
+                                <span class="card-content">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                    <span>Health</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="category" value="learn">
+                                <span class="card-content">
+                                    <i class="fa-solid fa-brain"></i>
+                                    <span>Learn</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="category" value="create">
+                                <span class="card-content">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                    <span>Create</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="category" value="other">
+                                <span class="card-content">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                    <span>Lainnya</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary full-width" id="submitBtn">Launch Habit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
